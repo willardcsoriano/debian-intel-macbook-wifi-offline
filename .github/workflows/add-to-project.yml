@@ -1,0 +1,19 @@
+name: Add to project
+
+# Adds each new issue to the public "Debian on Intel MacBook" project, with
+# the shared workflow in willardcsoriano/.github. Needs the repo secret
+# ADD_TO_PROJECT_TOKEN: a classic token with the project scope.
+
+on:
+  issues:
+    types: [opened, reopened]
+
+permissions: {}
+
+jobs:
+  add:
+    uses: willardcsoriano/.github/.github/workflows/add-to-project.yml@v1.3.0
+    with:
+      project-url: https://github.com/users/willardcsoriano/projects/2
+    secrets:
+      project-token: ${{ secrets.ADD_TO_PROJECT_TOKEN }}
